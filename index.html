@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bright Minds - How to use the program</title>
+<style>
+  :root{
+    --ink:#1f2933;
+    --muted:#5f6b7a;
+    --line:#dde3ea;
+    --brand:#1f5f8b;
+    --brand-soft:#eaf2f8;
+    --ok:#0d7a45;
+    --ok-soft:#e8f5ee;
+    --warn:#8a5a00;
+    --warn-soft:#fdf3e0;
+    --err:#a32121;
+    --err-soft:#fdecec;
+    --bg:#f7f9fb;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+  }
+  a{color:var(--brand)}
+  code,kbd{
+    font-family:Consolas,"Courier New",monospace;
+    font-size:.92em;
+    background:#eef2f6;
+    padding:.1em .35em;
+    border-radius:4px;
+  }
+  header.hero{
+    background:linear-gradient(135deg,#17405e,#1f5f8b 55%,#2f7fae);
+    color:#fff;
+    padding:44px 20px 38px;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  .hero h1{
+    margin:0 0 10px;
+    font-size:2.1rem;
+    line-height:1.2;
+    letter-spacing:-.01em;
+  }
+  .hero p{margin:0;max-width:640px;color:#d7e6f1;font-size:1.02rem}
+  .hero .badges{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{
+    display:inline-block;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.28);
+    padding:4px 10px;border-radius:999px;font-size:.82rem;color:#eef6fb;
+  }
+  nav.toc{
+    position:sticky;top:0;z-index:10;
+    background:rgba(255,255,255,.96);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px);
+  }
+  nav.toc ul{
+    list-style:none;margin:0;padding:10px 20px;
+    display:flex;gap:6px;flex-wrap:wrap;max-width:980px;margin:0 auto;
+  }
+  nav.toc a{
+    display:inline-block;padding:6px 10px;border-radius:8px;
+    text-decoration:none;color:var(--muted);font-size:.9rem;
+  }
+  nav.toc a:hover{background:var(--brand-soft);color:var(--brand)}
+  main{padding:28px 0 60px}
+  section{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:26px 28px;margin:0 0 22px;
+    box-shadow:0 1px 2px rgba(31,41,51,.04);
+  }
+  section > h2{
+    margin:0 0 6px;font-size:1.35rem;display:flex;align-items:center;gap:10px;
+  }
+  .step{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;flex:0 0 30px;border-radius:50%;
+    background:var(--brand);color:#fff;font-size:.95rem;font-weight:600;
+  }
+  .lead{color:var(--muted);margin:0 0 18px}
+  h3{margin:22px 0 8px;font-size:1.05rem}
+  ul.clean{margin:8px 0 8px;padding-left:22px}
+  ul.clean li{margin:4px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  figure{
+    margin:18px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;
+  }
+  figure img{display:block;width:100%;height:auto}
+  figcaption{
+    padding:8px 12px;font-size:.85rem;color:var(--muted);background:#fbfcfd;border-top:1px solid var(--line);
+  }
+  .callout{
+    border-left:4px solid var(--brand);
+    background:var(--brand-soft);
+    padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;
+  }
+  .callout.tip{border-color:var(--ok);background:var(--ok-soft)}
+  .callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+  .callout.error{border-color:var(--err);background:var(--err-soft)}
+  .callout > strong:first-child{display:block;font-size:.92rem;margin-bottom:2px}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f2f6f9;font-weight:600}
+  td code{white-space:nowrap}
+  .msg{
+    font-family:Consolas,"Courier New",monospace;font-size:.9rem;
+    background:#fff;border:1px solid var(--err);color:var(--err);
+    padding:2px 6px;border-radius:4px;display:inline-block;
+  }
+  .msg.ok{border-color:var(--ok);color:var(--ok)}
+  footer{padding:10px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
+  @media print{
+    nav.toc{display:none}
+    body{background:#fff}
+    section{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+    header.hero{background:#17405e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Bright Minds Language Learning Centre<br>How to use the program</h1>
+    <p>A short guide for the two people who use the program every day: the administrative secretary and the tutor. Read it once, keep it next to the computer, and everything else follows.</p>
+    <div class="badges">
+      <span class="badge">Version 1.1.5</span>
+      <span class="badge">Windows 10 / 11</span>
+      <span class="badge">No installation of .NET needed</span>
+      <span class="badge">About 10 minutes to read</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <ul>
+    <li><a href="#start">1. Before you start</a></li>
+    <li><a href="#run">2. Start the program</a></li>
+    <li><a href="#login">3. Sign in</a></li>
+    <li><a href="#secretary">4. Secretary</a></li>
+    <li><a href="#tutor">5. Tutor</a></li>
+    <li><a href="#export">6. Export</a></li>
+    <li><a href="#backup">7. Your data</a></li>
+    <li><a href="#help">8. If something is wrong</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+  <!-- 1 ---------------------------------------------------------------->
+  <section id="start">
+    <h2><span class="step">1</span> Before you start</h2>
+    <p class="lead">Two things are all you need.</p>
+    <ul class="clean">
+      <li>A computer with <strong>Windows 10 or Windows 11</strong> and about 100&nbsp;MB of free space.</li>
+      <li>The file <code>BrightMinds.exe</code> (or the zip <code>BrightMinds-1.1.5-win64.zip</code> that contains it).</li>
+    </ul>
+    <div class="callout tip">
+      <strong>Nothing else has to be installed.</strong>
+      The program and everything it needs are inside that one file. You do not need Visual Studio, a database, or the internet.
+    </div>
+  </section>
+
+  <!-- 2 ---------------------------------------------------------------->
+  <section id="run">
+    <h2><span class="step">2</span> Start the program</h2>
+    <p class="lead">The program does not need an installer: copy it, double-click it, and it is ready.</p>
+    <ol class="clean">
+      <li>Make a folder for it, for example <code>C:\BrightMinds</code>.</li>
+      <li>Copy <code>BrightMinds.exe</code> into that folder.</li>
+      <li>Double-click <code>BrightMinds.exe</code>.</li>
+      <li>The Login window opens after a few seconds. The first start is the slowest, because the program prepares itself.</li>
+    </ol>
+
+    <div class="callout warn">
+      <strong>Windows may show "Windows protected your PC".</strong>
+      This appears because the file is not signed by a large publisher yet. Press <strong>More info</strong>, then <strong>Run anyway</strong>. The program starts normally.
+    </div>
+
+    <div class="callout">
+      <strong>What happens the first time</strong>
+      The program fills itself with a small set of demonstration records (two classes, some students and a lesson), so every page can be tried before the real records are typed. The demonstration records can be changed or deleted like any other record.
+    </div>
+  </section>
+
+  <!-- 3 ---------------------------------------------------------------->
+  <section id="login">
+    <h2><span class="step">3</span> Sign in</h2>
+    <p class="lead">Type the account, choose the role, press Login.</p>
+
+    <table>
+      <tr><th>Account</th><th>Password</th><th>Role to choose</th><th>What opens</th></tr>
+      <tr><td><code>SEC001</code></td><td><code>admin123</code></td><td>Secretary</td><td>The secretary dashboard</td></tr>
+      <tr><td><code>TUT001</code></td><td><code>tutor123</code></td><td>Tutor</td><td>The tutor dashboard</td></tr>
+    </table>
+
+    <figure>
+      <img src="images/01-login.png" alt="The login window with username, password and the role buttons">
+      <figcaption>Figure 1 — the Login window. The role must be the role of the account.</figcaption>
+    </figure>
+
+    <ul class="clean">
+      <li>Press <strong>Login</strong> or the <kbd>Enter</kbd> key.</li>
+      <li>The Login button stays grey until both boxes contain something.</li>
+      <li>The password is hidden while it is typed.</li>
+    </ul>
+
+    <div class="callout error">
+      <strong>If the sign-in fails</strong>
+      <span class="msg">The user name or password is incorrect.</span> — check the spelling; the password box is cleared for the next try.<br>
+      <span class="msg">This account is not a tutor account.</span> — the account exists but the role button is wrong; choose the other role.
+    </div>
+  </section>
+
+  <!-- 4 ---------------------------------------------------------------->
+  <section id="secretary">
+    <h2><span class="step">4</span> The secretary</h2>
+    <p class="lead">The secretary keeps the students, the classes, the notifications and the accounts.</p>
+
+    <h3>4.1 The menu</h3>
+    <p>The menu on the left of the dashboard has four pages: <strong>Student</strong>, <strong>Class</strong>, <strong>Notification</strong> and <strong>Accounts</strong>. The page opens in the large area on the right; the menu stays visible, so you can move between pages at any time.</p>
+
+    <figure>
+      <img src="images/02-secretary-dashboard.png" alt="Secretary dashboard with the student page open">
+      <figcaption>Figure 2 — the secretary dashboard with the Student page open.</figcaption>
+    </figure>
+
+    <h3>4.2 Students</h3>
+    <p>Press <strong>Student</strong>. The list at the bottom shows every student of the centre.</p>
+    <ul class="clean">
+      <li><strong>Add a student:</strong> type the details, choose the CEFR level, press <strong>Add</strong>. The new student id appears in the green message.</li>
+      <li><strong>Change a student:</strong> select the row, press <strong>View details</strong>, change what is needed, press <strong>Update</strong>.</li>
+      <li><strong>Find a student:</strong> type a name in <em>Full name</em> and press <strong>Search</strong>.</li>
+      <li><strong>Start again:</strong> press <strong>Clear</strong>.</li>
+    </ul>
+
+    <div class="callout tip">
+      <strong>The guardian rule</strong>
+      The three guardian boxes (name, phone, consent) are only active while the date of birth shows a student <strong>younger than 18</strong>. For a junior student all three are required; for an adult they can stay empty.
+    </div>
+
+    <figure>
+      <img src="images/03-student-management.png" alt="Student page with the fourteen fields and the student list">
+      <figcaption>Figure 3 — the Student page: fourteen fields, the guardian boxes and the list.</figcaption>
+    </figure>
+
+    <h3>4.3 Classes</h3>
+    <p>Press <strong>Class</strong>. On the left is the list of classes; on the right the details of the chosen class: its time, its tutor, its room, its students and its lessons.</p>
+    <ul class="clean">
+      <li><strong>New class:</strong> fill the <em>New class</em> block (name, level, time, room) and press <strong>Add class</strong>.</li>
+      <li><strong>Change a class:</strong> select it — the editor fills with its values — change them and press <strong>Update class</strong>.</li>
+      <li><strong>Give it to a tutor:</strong> choose the tutor under <em>Assign tutor</em> and press <strong>Assign</strong>.</li>
+      <li><strong>Put a student in:</strong> choose the student under <em>Student</em> and press <strong>Add student</strong>.</li>
+      <li><strong>Add a lesson:</strong> choose the date, type the topic and press <strong>Add lesson</strong>.</li>
+      <li><strong>Delete a class:</strong> select it and press <strong>Remove</strong>. The students stay in the program, without a class.</li>
+    </ul>
+
+    <figure>
+      <img src="images/04-class-management.png" alt="Class page with the class list, details, students and lessons">
+      <figcaption>Figure 4 — the Class page: the class, its students and its lessons in one screen.</figcaption>
+    </figure>
+
+    <h3>4.4 Notifications</h3>
+    <p>Press <strong>Notification</strong>. Type a title and the message (up to 500 characters), choose who receives it, and press <strong>Send</strong>. The list below keeps every message that was sent.</p>
+
+    <figure>
+      <img src="images/05-notification.png" alt="Notification page with title, message, group and the sent list">
+      <figcaption>Figure 5 — the Notification page.</figcaption>
+    </figure>
+
+    <h3>4.5 Accounts</h3>
+    <p>Press <strong>Accounts</strong> when someone joins or leaves the centre. No new installation is needed.</p>
+    <ul class="clean">
+      <li><strong>New account:</strong> type the user name, the full name, the role, then the password <em>twice</em>, and press <strong>Add account</strong>.</li>
+      <li><strong>Forgotten password:</strong> select the account, type a new password twice and press <strong>Reset password</strong>.</li>
+      <li><strong>Leaving member of staff:</strong> select the account and press <strong>Remove account</strong>.</li>
+    </ul>
+
+    <div class="callout warn">
+      <strong>Two rules protect the centre</strong>
+      The account that is signed in cannot be deleted, and the last secretary account cannot be deleted — otherwise nobody could keep the records.
+    </div>
+
+    <figure>
+      <img src="images/09-accounts.png" alt="Accounts page with the account list and the account form">
+      <figcaption>Figure 6 — the Accounts page.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 5 ---------------------------------------------------------------->
+  <section id="tutor">
+    <h2><span class="step">5</span> The tutor</h2>
+    <p class="lead">The tutor records the lessons, the attendance and the assessment results.</p>
+
+    <h3>5.1 The menu</h3>
+    <p>The tutor dashboard has four pages: <strong>My Classes</strong>, <strong>Lesson Records</strong>, <strong>Assessments</strong> and <strong>My Students</strong>.</p>
+
+    <figure>
+      <img src="images/06-tutor-dashboard.png" alt="Tutor dashboard with My Classes open">
+      <figcaption>Figure 7 — the tutor dashboard. Only the classes of this tutor are listed.</figcaption>
+    </figure>
+
+    <h3>5.2 My Classes</h3>
+    <p>The tutor sees the same class page as the secretary, but only for the classes that are assigned to that tutor, and without the buttons that create or delete a class. The tutor can still <strong>Add student</strong> and <strong>Add lesson</strong>, because those are the two actions of the teaching week.</p>
+
+    <h3>5.3 Lesson Records</h3>
+    <ol class="clean">
+      <li>Choose a class on the left.</li>
+      <li>Choose the date of the lesson — today or a later day.</li>
+      <li>Type the topic.</li>
+      <li>For every student choose <strong>Present</strong>, <strong>Absent</strong> or <strong>Late</strong>.</li>
+      <li>Press <strong>Save Record</strong>.</li>
+    </ol>
+    <p>The <strong>Previous lessons</strong> grid below lists what was already recorded for the class, newest first.</p>
+
+    <figure>
+      <img src="images/07-lesson-record.png" alt="Lesson record page with date, topic, attendance and previous lessons">
+      <figcaption>Figure 8 — the Lesson Records page.</figcaption>
+    </figure>
+
+    <h3>5.4 Assessments</h3>
+    <ol class="clean">
+      <li>Type the full name of the student exactly as it appears in the records.</li>
+      <li>Type the type of the test, the score (0–100) and the feedback.</li>
+      <li>Press <strong>Add</strong>.</li>
+      <li>Press <strong>Search</strong> to list the results of one student, or leave the name empty to list them all.</li>
+      <li>Select a row, change the score or the feedback and press <strong>Update</strong>.</li>
+    </ol>
+
+    <figure>
+      <img src="images/08-assessment.png" alt="Assessment page with the form, the buttons and the results">
+      <figcaption>Figure 9 — the Assessment page, with the two export buttons on the right.</figcaption>
+    </figure>
+
+    <h3>5.5 My Students</h3>
+    <p>A read-only list of the students of the tutor's classes, with the id, the name, the CEFR level and the class. The tutor can read the record but cannot change it; the changes stay with the secretary.</p>
+  </section>
+
+  <!-- 6 ---------------------------------------------------------------->
+  <section id="export">
+    <h2><span class="step">6</span> Save a list as CSV or PDF</h2>
+    <p class="lead">Both roles can take the records out of the program.</p>
+
+    <table>
+      <tr><th>Where</th><th>Buttons</th><th>What is written</th></tr>
+      <tr>
+        <td>Secretary → <strong>Student</strong></td>
+        <td><strong>Export CSV</strong><br><strong>Export PDF</strong></td>
+        <td>Every student, with the guardian details and a summary of the assessments</td>
+      </tr>
+      <tr>
+        <td>Tutor → <strong>Assessments</strong></td>
+        <td><strong>Export CSV</strong><br><strong>Export PDF</strong></td>
+        <td>The assessment results of the students that the tutor teaches</td>
+      </tr>
+    </table>
+
+    <ul class="clean">
+      <li>A normal Windows save window appears — choose the folder, usually <em>Documents</em>.</li>
+      <li>The suggested file name contains the date and the time, for example <code>BrightMinds-students-20261213-2105.csv</code>.</li>
+      <li>Open the CSV with Excel and the PDF with any PDF reader; both can then be printed or sent by e-mail.</li>
+      <li>If the page has a search in it, only the rows that are shown are exported.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>"0 student(s) exported"</strong>
+      Nothing was recorded yet. Add a record, then export again.
+    </div>
+  </section>
+
+  <!-- 7 ---------------------------------------------------------------->
+  <section id="backup">
+    <h2><span class="step">7</span> Where your records are kept, and how to back them up</h2>
+    <p class="lead">All the records live in one file on the computer — copy that file and you have a backup.</p>
+
+    <p>The file is:</p>
+    <p><code>C:\Users\&lt;your Windows user&gt;\AppData\Local\BrightMinds\data.json</code></p>
+
+    <ul class="clean">
+      <li><strong>Backup:</strong> close the program, copy that file to a memory stick or to the office computer.</li>
+      <li><strong>Restore:</strong> close the program, copy the file back into the same folder, start the program.</li>
+      <li>Each Windows user of the computer has a file of their own, so two members of staff who share a computer see different records.</li>
+      <li>Removing the program does not remove the records; the file stays in that folder.</li>
+    </ul>
+
+    <div class="callout tip">
+      <strong>Once a week is enough</strong>
+      Copy the folder to a memory stick every Friday. The whole folder is smaller than a photograph.
+    </div>
+  </section>
+
+  <!-- 8 ---------------------------------------------------------------->
+  <section id="help">
+    <h2><span class="step">8</span> If something is wrong</h2>
+    <p class="lead">The page always tells you what happened in the line at the bottom: green means it worked, red means it did not.</p>
+
+    <table>
+      <tr><th>What you see</th><th>What it means</th><th>What to do</th></tr>
+      <tr>
+        <td><span class="msg">The full name is required.</span></td>
+        <td>The name box is empty.</td>
+        <td>Type the name.</td>
+      </tr>
+      <tr>
+        <td><span class="msg">The date of birth cannot be in the future.</span></td>
+        <td>The year was typed wrongly.</td>
+        <td>Check the date.</td>
+      </tr>
+      <tr>
+        <td><span class="msg">A student under 18 needs the guardian name, the guardian phone and the guardian's consent.</span></td>
+        <td>The student is a junior and one of the three guardian values is empty.</td>
+        <td>Fill all three, or correct the date of birth.</td>
+      </tr>
+      <tr>
+        <td><span class="msg">The score must be a number between 0 and 100.</span></td>
+        <td>The score is 150, &minus;1 or text.</td>
+        <td>Type a whole number from 0 to 100.</td>
+      </tr>
+      <tr>
+        <td><span class="msg">The topic is required.</span></td>
+        <td>The lesson has no topic.</td>
+        <td>Type the topic before saving.</td>
+      </tr>
+      <tr>
+        <td><span class="msg">An account with this user name already exists.</span></td>
+        <td>The user name is taken.</td>
+        <td>Choose another user name.</td>
+      </tr>
+      <tr>
+        <td><span class="msg">The account that is signed in cannot be removed.</span></td>
+        <td>You tried to delete yourself.</td>
+        <td>Sign in with the other secretary and delete from there.</td>
+      </tr>
+      <tr>
+        <td><span class="msg">The two passwords are not the same.</span></td>
+        <td>The two password boxes differ.</td>
+        <td>Type the same password in both boxes.</td>
+      </tr>
+    </table>
+
+    <div class="callout warn">
+      <strong>If the program will not start</strong>
+      Copy <code>BrightMinds.exe</code> out of the zip again and run it from a simple folder such as <code>C:\BrightMinds</code>, not from inside the zip or from a network drive.
+    </div>
+
+    <div class="callout">
+      <strong>Who to ask</strong>
+      Write down the page, what you typed, what you expected and the red message, then send it to the developer with a screenshot. That description is enough to fix the problem.
+    </div>
+  </section>
+
+  <!-- quick reference --------------------------------------------------->
+  <section id="map">
+    <h2>Quick reference</h2>
+    <div class="grid">
+      <div>
+        <h3>Secretary</h3>
+        <ul class="clean">
+          <li><strong>Student</strong> — add, change, search, export</li>
+          <li><strong>Class</strong> — classes, students, lessons, tutor</li>
+          <li><strong>Notification</strong> — send a message to a group</li>
+          <li><strong>Accounts</strong> — add, reset, remove</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tutor</h3>
+        <ul class="clean">
+          <li><strong>My Classes</strong> — the classes of this tutor</li>
+          <li><strong>Lesson Records</strong> — topic, attendance, history</li>
+          <li><strong>Assessments</strong> — results, export</li>
+          <li><strong>My Students</strong> — read-only list</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Good to remember</h3>
+        <ul class="clean">
+          <li>Green message = it worked</li>
+          <li>Red message = what to correct</li>
+          <li>Guardian details only for under 18</li>
+          <li>Backup = copy the <code>data.json</code> file</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Bright Minds Language Learning Centre — Management System, version 1.1.5 · This page works without the internet.
+  </footer>
+
+</main>
+</body>
+</html>
